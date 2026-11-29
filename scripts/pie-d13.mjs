@@ -38,7 +38,7 @@ for await (const file of htmlFiles(dist)) {
     let data; try { data = JSON.parse(s[1]); } catch { continue; }
     for (const n of data['@graph'] || [data]) {
       if (!/^(Article|BlogPosting|NewsArticle)$/.test([].concat(n['@type'])[0] || '')) continue;
-      articles[lang].push({ url: n.url || SITE + page, title: n.headline || meta(html, 'og:title'), description: n.description || meta(html, 'description') || '', published: n.datePublished, modified: n.dateModified || n.datePublished });
+      articles[lang].push({ url: new URL(n.url || page, SITE).href, title: n.headline || meta(html, 'og:title'), description: n.description || meta(html, 'description') || '', published: n.datePublished, modified: n.dateModified || n.datePublished });
     }
   }
   if (page.split('/').filter(Boolean).length === 2 && meta(html, 'og:type') !== 'article') {
@@ -52,19 +52,21 @@ const DESC = {
   es: 'Guías sobre el bulldog francés con fuentes: salud, cachorros, educación, alimentación, colores y genética.',
 };
 for (const lang of ['en', 'es']) {
-  const list = articles[lang].filter(a => a.published).sort((a, b) => (b.published + b.url).localeCompare(a.published + a.url)).slice(0, MAX_ITEMS);
+  const t = d => new Date(d).getTime();
+  const list = articles[lang].filter(a => a.published && !isNaN(t(a.published))).sort((a, b) => t(b.published) - t(a.published) || a.url.localeCompare(b.url)).slice(0, MAX_ITEMS);
   if (!list.length) { errors.push(`no articles for ${lang} RSS`); continue; }
   const self = `${SITE}/${lang}/rss.xml`;
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n` +
     `<title>${esc(NAME[lang])}</title>\n<link>${SITE}/${lang}/</link>\n<description>${esc(DESC[lang])}</description>\n` +
     `<language>${lang === 'es' ? 'es' : 'en-us'}</language>\n<atom:link href="${self}" rel="self" type="application/rss+xml"/>\n` +
-    `<lastBuildDate>${new Date(list.map(a => a.modified).sort().pop()).toUTCString()}</lastBuildDate>\n` +
+    `<lastBuildDate>${new Date(Math.max(...list.map(a => t(a.modified)))).toUTCString()}</lastBuildDate>\n` +
     list.map(a => `<item><title>${esc(a.title)}</title><link>${esc(a.url)}</link><guid isPermaLink="true">${esc(a.url)}</guid>` +
       `<pubDate>${new Date(a.published).toUTCString()}</pubDate><description>${esc(a.description)}</description></item>`).join('\n') +
     `\n</channel>\n</rss>\n`;
   await writeFile(join(dist, lang, 'rss.xml'), xml);
 }
 
+const md = s => String(s).replace(/([\[\]])/g, '\\$1');
 const lines = [
   '# BulldogFrances.com',
   '',
@@ -73,12 +75,14 @@ const lines = [
 ];
 for (const [lang, head] of [['en', '## English sections'], ['es', '## Secciones en español']]) {
   lines.push(head, '');
-  for (const s of sections[lang].sort((a, b) => a.url.localeCompare(b.url))) lines.push(`- [${s.title}](${s.url})${s.description ? ': ' + s.description : ''}`);
+  for (const s of sections[lang].sort((a, b) => a.url.localeCompare(b.url))) lines.push(`- [${md(s.title)}](${s.url})${s.description ? ': ' + s.description : ''}`);
   lines.push('');
 }
 lines.push('## Feeds and sitemap', '', `- [RSS (English)](${SITE}/en/rss.xml)`, `- [RSS (español)](${SITE}/es/rss.xml)`, `- [Sitemap XML](${SITE}/sitemap.xml)`, '');
 await writeFile(join(dist, 'llms.txt'), lines.join('\n'));
 
-for (const p of linked) { try { await stat(join(dist, p)); } catch { errors.push(`linked technical file missing: ${p}`); } }
+const REQUIRED = ['/en/rss.xml', '/es/rss.xml', '/llms.txt', '/sitemap.xml', '/.well-known/security.txt'];
+for (const p of REQUIRED) if (!linked.has(p)) errors.push(`no page links ${p} (footer tech line missing?)`);
+for (const p of linked) { try { if (!(await stat(join(dist, p))).isFile()) throw 0; } catch { errors.push(`linked technical file missing: ${p}`); } }
 if (errors.length) { console.error('[pie-d13] failed:\n  ' + errors.join('\n  ')); process.exit(1); }
 console.log(`[pie-d13] OK: RSS en ${Math.min(articles.en.length, MAX_ITEMS)} / es ${Math.min(articles.es.length, MAX_ITEMS)} items, llms.txt ${sections.en.length + sections.es.length} sections, ${linked.size} technical links checked`);
