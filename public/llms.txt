@@ -1,0 +1,13 @@
+# BulldogFrances.com
+
+> Bilingual guides to French Bulldog health, nutrition, training and care. Guías del bulldog francés en español e inglés.
+
+## Editions / Ediciones
+
+- [English guides](https://bulldogfrances.com/en/)
+- [Guías en español](https://bulldogfrances.com/es/)
+
+## Resources / Recursos
+
+- [RSS](https://bulldogfrances.com/rss.xml): Articles from both editions.
+- [Sitemap](https://bulldogfrances.com/sitemap.xml): Canonical page URLs.

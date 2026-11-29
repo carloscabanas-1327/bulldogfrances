@@ -61,6 +61,7 @@ async function crops(src, folder) {
 
 const errors = [];
 let pages = 0, articles = 0, heroes = 0;
+const feedItems = new Map();
 const lastmod = new Map(); // canonical URL -> dateModified (sitemap lastmod = dateModified, D6 point 11)
 const sitemapImages = new Map(); // canonical URL -> main image (D15 A7)
 const GENERAL_SHARE = /\/img\/sitio\//;
@@ -90,6 +91,9 @@ for await (const file of htmlFiles(dist)) {
       if (isWebPage(n) && n.primaryImageOfPage) n.primaryImageOfPage = { '@type': 'ImageObject', url: og, width: 1200, height: 630 };
       if (isArticle(n) && n.url && (n.dateModified || n.datePublished)) lastmod.set(n.url, n.dateModified || n.datePublished);
       if (isArticle(n)) {
+        if (canonical && n.headline) {
+          feedItems.set(canonical, { title: n.headline, date: n.datePublished });
+        }
         const main = [].concat(n.image || [])[0];
         const src = typeof main === 'string' ? main : main?.url;
         if (!src) { errors.push(`${page}: Article without image`); continue; }
@@ -117,12 +121,29 @@ for await (const file of htmlFiles(dist)) {
     }
   }
 
+  const resources = '<div class="footer-resources"><a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></div>';
+  if (!html.includes('class="footer-resources"')) {
+    if (/<\/footer>/i.test(html)) html = html.replace(/<\/footer>(?![\s\S]*<\/footer>)/i, resources + '</footer>');
+    else html = html.replace(/<\/body>/i, '<footer>' + resources + '</footer></body>');
+  }
+
   // 4. data-nosnippet on non-content
   html = html.replace(/<(header|footer)\b(?![^>]*data-nosnippet)/g, '<$1 data-nosnippet');
   html = html.replace(/<(p|nav|div|ol)\b((?![^>]*data-nosnippet)[^>]*class="[^"]*\b(?:crumbs|breadcrumbs?|eyebrow)\b[^"]*")/g, '<$1 data-nosnippet$2');
 
   await writeFile(file, html);
 }
+// Build the bilingual RSS feed from the articles in the published HTML.
+if (!feedItems.size) throw new Error('No articles found for RSS');
+const items = [...feedItems.entries()]
+  .sort(([aUrl, a], [bUrl, b]) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0) || aUrl.localeCompare(bUrl))
+  .map(([url, article]) => {
+    const date = new Date(article.date);
+    const published = Number.isFinite(date.getTime()) ? '<pubDate>' + date.toUTCString() + '</pubDate>' : '';
+    return '<item><title>' + attr(article.title) + '</title><link>' + attr(url) + '</link><guid>' + attr(url) + '</guid>' + published + '</item>';
+  });
+await writeFile(join(dist, 'rss.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>BulldogFrances.com</title><link>' + SITE + '/</link><description>French Bulldog guides / Guías del bulldog francés</description>\n' + items.join('\n') + '\n</channel></rss>\n');
+
 // sitemap.xml: <lastmod> = the article's dateModified
 try {
   const sm = join(dist, 'sitemap.xml');
