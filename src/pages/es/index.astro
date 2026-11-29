@@ -1,6 +1,7 @@
 ---
 // Spanish edition home: same layout as the English home (/en/), Spanish content only.
 import Seo from '../../components/Seo.astro';
+import PieD13 from '../../components/PieD13.astro';
 import { SITE } from '../../data/site.js';
 import { categories, guides, guideUrl, nutritionArticles } from '../../data/frenchBulldogGuides.js';
 import { enGuides, enGuideUrl } from '../../data/englishGuides.js';
@@ -175,6 +176,7 @@ footer.site a{text-underline-offset:3px}
     <a href="/es/about/">Acerca de</a><a href="/es/editorial-policy/">Política editorial</a><a href="/es/contact/">Contacto</a><a href="/es/directory/">Directorio</a><a href="/es/affiliate-disclosure/">Aviso de afiliación</a><a href="/es/privacy/">Privacidad</a><a href="/es/terms/">Términos</a><a href="/">Elegir idioma</a>
   </nav>
   <small>© {new Date().getFullYear()} BulldogFrances.com. Todos los derechos reservados. Contenido educativo, no es consejo veterinario.</small>
+  <PieD13 lang="es" legal={false} />
 </div></footer>
 </body>
 </html>

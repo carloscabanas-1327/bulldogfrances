@@ -1,6 +1,7 @@
 ---
 // English edition home. The root (/) is only the bilingual language gateway.
 import Seo from '../../components/Seo.astro';
+import PieD13 from '../../components/PieD13.astro';
 import { SITE } from '../../data/site.js';
 import { categories, guides, guideTitle, guideUrl, nutritionArticles } from '../../data/frenchBulldogGuides.js';
 import { enGuides, enGuideUrl } from '../../data/englishGuides.js';
@@ -181,6 +182,7 @@ footer.site a{text-underline-offset:3px}
     <a href="/en/about/">About</a><a href="/en/editorial-policy/">Editorial policy</a><a href="/en/contact/">Contact</a><a href="/en/directory/">Directory</a><a href="/en/affiliate-disclosure/">Affiliate disclosure</a><a href="/en/privacy/">Privacy</a><a href="/en/terms/">Terms</a><a href="/">Choose language</a>
   </nav>
   <small>© {new Date().getFullYear()} BulldogFrances.com. All rights reserved. Educational content, not veterinary advice.</small>
+  <PieD13 lang="en" legal={false} />
 </div></footer>
 </body>
 </html>

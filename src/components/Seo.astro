@@ -47,6 +47,7 @@ const safeJson = JSON.stringify({ '@context': 'https://schema.org', '@graph': gr
 {description && <meta name="description" content={description} />}
 {alts.map(alt => <link rel="alternate" hreflang={alt.code} href={SITE + alt.url} />)}
 {alts.length === 2 && xDefault && <link rel="alternate" hreflang="x-default" href={SITE + xDefault} />}
+{(path === '/' ? ['en', 'es'] : [lang === 'es' ? 'es' : 'en']).map(l => <link rel="alternate" type="application/rss+xml" title={l === 'es' ? 'BulldogFrances.com (español)' : 'BulldogFrances.com (English)'} href={`${SITE}/${l}/rss.xml`} />)}
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />

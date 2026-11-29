@@ -1,0 +1,31 @@
+---
+// Directive 13 (README_FIRST v1.00, 2026-11-29): footer legal/contact block and the small
+// technical line (RSS · llms.txt · Sitemap XML · security.txt). Plain <a href>, no nofollow,
+// no headings. Every linked file must exist and answer 200 (checked by scripts/pie-d13.mjs).
+// `legal`: false where the template's footer already links Privacy/Terms/Affiliate/Contact.
+const { lang = 'en', legal = true } = Astro.props;
+const es = lang === 'es';
+const both = lang === 'both';
+const feed = both ? null : `/${es ? 'es' : 'en'}/rss.xml`;
+---
+<div class="pie-d13" lang={both ? undefined : (es ? 'es' : 'en')}>
+  {legal && !both && <nav class="pie-legal" aria-label={es ? 'Legal y contacto' : 'Legal and contact'}>
+    <a href={`/${lang}/privacy/`}>{es ? 'Privacidad' : 'Privacy'}</a>
+    <a href={`/${lang}/terms/`}>{es ? 'Términos' : 'Terms'}</a>
+    <a href={`/${lang}/affiliate-disclosure/`}>{es ? 'Cómo gana dinero el sitio' : 'How this site makes money'}</a>
+    <a href={`/${lang}/contact/`}>{es ? 'Contacto' : 'Contact'}</a>
+  </nav>}
+  <p class="pie-mail">{both ? 'Contact · Contacto' : (es ? 'Correo' : 'Email')}: <a href="mailto:info@bulldogfrances.com">info@bulldogfrances.com</a></p>
+  <nav class="tech-links" aria-label={both ? 'Technical files · Archivos técnicos' : (es ? 'Archivos técnicos' : 'Technical files')}>
+    {feed ? <a href={feed}>RSS</a> : <><a href="/en/rss.xml" hreflang="en">RSS (English)</a><span aria-hidden="true">·</span><a href="/es/rss.xml" hreflang="es">RSS (español)</a></>}<span aria-hidden="true">·</span><a href="/llms.txt">llms.txt</a><span aria-hidden="true">·</span><a href="/sitemap.xml">Sitemap XML</a><span aria-hidden="true">·</span><a href="/.well-known/security.txt">security.txt</a>
+  </nav>
+</div>
+<style is:global>
+.pie-d13{font-size:13px;line-height:1.5;color:#4a5563;margin-top:10px}
+.pie-d13 a{color:#2f4a63}
+.pie-d13 .pie-legal,.pie-d13 .tech-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 6px}
+.pie-d13 .pie-legal a,.pie-d13 .tech-links a{display:inline-block;padding:12px 6px;min-height:20px;text-decoration:none}
+.pie-d13 .pie-legal a:hover,.pie-d13 .pie-legal a:focus,.pie-d13 .tech-links a:hover,.pie-d13 .tech-links a:focus{text-decoration:underline}
+.pie-d13 .pie-mail{margin:4px 0;text-align:center}
+.pie-d13 .pie-mail a{display:inline-block;padding:10px 4px}
+</style>
