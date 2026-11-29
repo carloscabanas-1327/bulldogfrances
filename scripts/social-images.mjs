@@ -5,7 +5,8 @@
 //
 // After the build it:
 //   1. reads each page's og:image (set by src/components/Seo.astro),
-//   2. makes a 1200x630 JPEG copy of that image in /images/share/ (WebP and very
+//   2. makes a 1200x630 JPEG copy of that image in /img/<slug>/<slug>-og-1200x630.jpg
+//      (Directive 15; old /images/share/ URLs 301 via public/_redirects) (WebP and very
 //      large files are not shown by every app, WhatsApp above all),
 //   3. points og:image / twitter:image at that copy, with width, height, type and alt,
 //   4. FAILS the build if a page has no og:image, if the image file does not exist,
@@ -19,7 +20,6 @@ import { SITE } from '../src/data/site.js';
 
 const W = 1200, H = 630;
 const MAX_BYTES = 300 * 1024; // WhatsApp drops larger preview images
-const OLD_DIR = 'images/share'; // names used until 2026-11-29; now 301 to the D15 names
 // Directive 15 (A1, A5): /img/<page-slug>/<page-slug>-og-1200x630.jpg; pages without an
 // image of their own use the cover's share image in /img/sitio/.
 const GENERAL_NAME = { '/og-default.jpg': 'portada', '/images/social/og-default-en.jpg': 'portada-en', '/images/social/og-default-es.jpg': 'portada-es' };
@@ -46,27 +46,25 @@ const meta = (html, key) => {
 };
 
 // Slug of a page = last segment of its URL (D15 A5); if another page already owns that
-// folder (e.g. /en/health/ and /es/health/), the language is appended.
+// folder (e.g. /en/health/ and /es/health/), the language is appended. Folders already
+// published are fixed in data/imagenes/carpetas.json so a new page can never take them;
+// add new pages there after publishing (the build log lists them).
+const FIXED = JSON.parse(await readFile(new URL('../data/imagenes/carpetas.json', import.meta.url), 'utf8'));
+const FIXED_OWNER = new Map(Object.entries(FIXED).map(([p, f]) => [f, p]));
+export const newFolders = [];
 export function pageSlug(page, folders) {
+  if (FIXED[page]) { folders.set(FIXED[page], page); return FIXED[page]; }
   const parts = page.replace(/index\.html$/, '').replace(/\.html$/, '').split('/').filter(Boolean);
   let slug = (parts[parts.length - 1] || 'portada').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9-]+/g, '-');
   if (parts.length === 1 && /^(en|es)$/.test(parts[0])) slug = 'portada-' + parts[0];
+  const taken = k => (folders.has(k) && folders.get(k) !== page) || (FIXED_OWNER.has(k) && FIXED_OWNER.get(k) !== page);
   let key = slug;
-  if (folders.has(key) && folders.get(key) !== page) key = `${slug}-${parts[0]}`;
+  if (taken(key)) key = `${slug}-${parts[0]}`;
   let n = 2;
-  while (folders.has(key) && folders.get(key) !== page) key = `${slug}-${parts[0]}-${n++}`;
+  while (taken(key)) key = `${slug}-${parts[0]}-${n++}`;
   folders.set(key, page);
+  newFolders.push(`${page} -> ${key}`);
   return key;
-}
-
-export async function writeRedirects(dist, map) {
-  if (!map.size) return;
-  const file = join(dist, '_redirects');
-  let cur = '';
-  try { cur = await readFile(file, 'utf8'); } catch {}
-  const have = new Set(cur.split('\n').map(l => l.trim().split(/\s+/)[0]));
-  const add = [...map].filter(([from]) => !have.has(from)).map(([from, to]) => `${from} ${to} 301`);
-  if (add.length) await writeFile(file, cur.replace(/\n*$/, '\n') + '# Directive 15: old image URLs -> /img/ (generated at build)\n' + add.join('\n') + '\n');
 }
 
 async function makeJpeg(src, dest) {
@@ -98,7 +96,6 @@ export default function socialImages() {
         const dist = fileURLToPath(dir);
         const made = new Map();     // new share path -> url
         const folders = new Map();  // /img/<slug>/ -> page that owns it
-        const redirects = new Map(); // old /images/share/ path -> new path
         const errors = [];
         let own = 0, general = 0;
         for (const file of await htmlFiles(dist)) {
@@ -128,8 +125,6 @@ export default function socialImages() {
             shareUrl = `${SITE}/${rel}`;
             made.set(rel, shareUrl);
           }
-          const oldName = srcPath.replace(/^\//, '').replace(/\.[a-z0-9]+$/i, '').replace(/[^a-zA-Z0-9-]+/g, '-') + '.jpg';
-          if (!redirects.has(`/${OLD_DIR}/${oldName}`)) redirects.set(`/${OLD_DIR}/${oldName}`, '/' + rel);
           isGeneral ? general++ : own++;
           const alt = meta(html, 'og:image:alt') || meta(html, 'og:title') || 'BulldogFrances.com';
           // Drop the old image tags and write one consistent block after og:url.
@@ -148,11 +143,10 @@ export default function socialImages() {
           if (!/name="twitter:card" content="summary_large_image"/.test(html)) errors.push(`${page}: twitter:card is not summary_large_image`);
           await writeFile(file, html);
         }
-        // Old share-image URLs (already cached by Facebook/WhatsApp) answer 301 to the new ones.
-        await writeRedirects(dist, redirects);
         if (errors.length) {
           throw new Error(`Share image check failed (${errors.length}):\n  ` + errors.join('\n  '));
         }
+        if (newFolders.length) logger.warn(`pages not yet in data/imagenes/carpetas.json (add them): ${newFolders.join(', ')}`);
         logger.info(`share images OK: ${own} pages with their own image, ${general} with the general one, ${made.size} JPEGs`);
       },
     },

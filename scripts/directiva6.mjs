@@ -2,7 +2,7 @@
 // scripts/social-images.mjs on the built site (see package.json "build"):
 //   1. <link rel="image_src"> = the page's og:image (1200x630, same image as when shared);
 //   2. JSON-LD: WebPage.primaryImageOfPage = that same og:image, and every Article gets
-//      three 1200px crops of its main image (16:9, 4:3, 1:1) as `image`;
+//      three D15 crops (1600x900, 1200x900, 1200x1200 WebP in /img/<slug>/) of its main image (16:9, 4:3, 1:1) as `image`;
 //   3. main image (first <img> after the H1, before the first H2) loads eagerly with
 //      fetchpriority="high";
 //   4. data-nosnippet on what is not content (header/menu, footer, breadcrumbs).
@@ -10,15 +10,12 @@
 import { readFile, writeFile, readdir, stat, mkdir } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import sharp from 'sharp';
-import { writeRedirects } from './social-images.mjs';
 
 const SITE = 'https://bulldogfrances.com';
 // Directive 15 (A1, A5): structured-data crops 1600x900, 1200x900, 1200x1200, WebP <=150 KB,
 // in the page's own folder /img/<slug>/<slug>-16x9|4x3|1x1.webp (folder taken from og:image).
 const CROPS = { '16x9': [1600, 900], '4x3': [1200, 900], '1x1': [1200, 1200] };
 const MAX_CROP = 150 * 1024;
-const OLD_OUT = 'images/share';
-const redirects = new Map();
 const dist = join(process.cwd(), process.argv[2] || 'dist');
 
 async function* htmlFiles(dir) {
@@ -42,7 +39,6 @@ async function crops(src, folder) {
   const file = join(dist, path);
   await stat(file);
   const { width: sw, height: sh } = await sharp(file).metadata();
-  const oldBase = path.replace(/^\//, '').replace(/\.[a-z0-9]+$/i, '').replace(/[^a-zA-Z0-9-]+/g, '-');
   const urls = [];
   for (const [tag, [w, h]] of Object.entries(CROPS)) {
     // never enlarge (D15 A1): a smaller original gives a smaller crop with the same ratio
@@ -57,7 +53,6 @@ async function crops(src, folder) {
     }
     await mkdir(join(dist, 'img', folder), { recursive: true });
     await writeFile(join(dist, rel), buf);
-    if (!redirects.has(`/${OLD_OUT}/${oldBase}-${tag}.jpg`)) redirects.set(`/${OLD_OUT}/${oldBase}-${tag}.jpg`, '/' + rel);
     urls.push({ '@type': 'ImageObject', url: `${SITE}/${rel}`, width: cw, height: ch, encodingFormat: 'image/webp' });
   }
   made.set(key, urls);
@@ -144,6 +139,5 @@ try {
   await writeFile(sm, xml);
   console.log(`[directiva6] sitemap: lastmod on ${n} article URLs, image on ${ni} URLs`);
 } catch (e) { errors.push('sitemap.xml: ' + e.message); }
-await writeRedirects(dist, redirects);
 if (errors.length) { console.error(`[directiva6] failed (${errors.length}):\n  ` + errors.join('\n  ')); process.exit(1); }
 console.log(`[directiva6] OK: ${pages} pages, ${articles} articles with 16:9/4:3/1:1 images (${made.size} images, ${made.size * 3} crops), ${heroes} main images with fetchpriority=high`);

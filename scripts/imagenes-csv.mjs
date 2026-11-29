@@ -9,7 +9,7 @@ const TIPO = { propia: 'propia', generada_con_ia: 'IA', libre_con_credito: 'CC',
 const csv = v => { const s = String(v ?? '').replace(/\s+/g, ' ').trim(); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 const rows = imagenes.map(x => {
   const rights = x.rights_status || '';
-  const tipo = TIPO[x.source_type] || x.source_type || '';
+  const tipo = /^dominio p[úu]blico/i.test(rights) ? 'dominio público' : (TIPO[x.source_type] || x.source_type || '');
   const autor = (rights.match(/Autor(?:a)?:\s*([^.]+)\./) || [])[1]
     || (tipo.startsWith('propia') ? 'BulldogFrances.com (propia)' : tipo === 'IA' ? 'BulldogFrances.com (generada con IA)' : '');
   const urlLic = (rights.match(/https?:\/\/creativecommons\.org\/[^\s)]+/) || [])[0]?.replace(/[.,]$/, '') || '';
