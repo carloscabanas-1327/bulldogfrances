@@ -1,5 +1,6 @@
 ---
 import Seo from '../../../components/Seo.astro';
+import PieD13 from '../../../components/PieD13.astro';
 import {homeUrl} from '../../../data/site.js';
 export function getStaticPaths() {
   return [{params:{lang:'es'}},{params:{lang:'en'}}];
@@ -67,7 +68,7 @@ const description=es
     <ol class="results" id="search-results" aria-label={es?'Resultados de búsqueda':'Search results'}></ol>
     <noscript><p>{es?'Activa JavaScript para utilizar el buscador interno.':'Enable JavaScript to use the internal search.'}</p></noscript>
   </main>
-  <footer>© {new Date().getFullYear()} BulldogFrances.com · <a href={homeUrl(lang)}>{es?'Volver al inicio':'Back to home'}</a></footer>
+  <footer>© {new Date().getFullYear()} BulldogFrances.com · <a href={homeUrl(lang)}>{es?'Volver al inicio':'Back to home'}</a><PieD13 lang={lang} /></footer>
   <script is:inline type="module">
     import {loadSearchIndex,searchCatalog} from '/search-core.js';
     const lang=document.documentElement.lang==='es'?'es':'en';

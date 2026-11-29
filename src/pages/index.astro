@@ -2,6 +2,7 @@
 // Root page: the only bilingual page (language gateway, hreflang x-default).
 // English home: /en/ (src/pages/en/index.astro). Spanish home: /es/ (src/pages/es/index.astro).
 import Seo from '../components/Seo.astro';
+import PieD13 from '../components/PieD13.astro';
 const title = 'Bulldog Francés · French Bulldog: guías de salud y cuidados | BulldogFrances.com';
 const description = 'Guías del bulldog francés en español: salud, cachorros, colores y cuidados. French Bulldog guides in English: health, puppies, training and care.';
 ---
@@ -60,6 +61,6 @@ main{width:min(1200px,calc(100% - 32px));margin:0 auto;padding:clamp(12px,2vw,24
 <a class="language-option" href="/es/" hreflang="es" lang="es"><img src="/flags/es.svg" width="56" height="37" alt="" /><div><strong>Español</strong><span>Explorar la edición del bulldog francés</span></div></a>
 </nav>
 </main>
-<footer class="site-footer"><nav aria-label="Legal and contact links by language"><div class="footer-lang-row" lang="en" aria-label="English links"><a href="/en/about/">About</a><a href="/en/contact/">Contact</a><a href="/en/privacy/">Privacy</a><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></div><div class="footer-lang-row" lang="es" aria-label="Enlaces en español"><a href="/es/about/">Acerca de</a><a href="/es/contact/">Contacto</a><a href="/es/privacy/">Privacidad</a><a href="/es/affiliate-disclosure/">Aviso de afiliación</a></div></nav><small>© {new Date().getFullYear()} BulldogFrances.com</small></footer>
+<footer class="site-footer"><nav aria-label="Legal and contact links by language"><div class="footer-lang-row" lang="en" aria-label="English links"><a href="/en/about/">About</a><a href="/en/contact/">Contact</a><a href="/en/privacy/">Privacy</a><a href="/en/terms/">Terms</a><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></div><div class="footer-lang-row" lang="es" aria-label="Enlaces en español"><a href="/es/about/">Acerca de</a><a href="/es/contact/">Contacto</a><a href="/es/privacy/">Privacidad</a><a href="/es/terms/">Términos</a><a href="/es/affiliate-disclosure/">Aviso de afiliación</a></div></nav><small>© {new Date().getFullYear()} BulldogFrances.com</small><PieD13 lang="both" legal={false} /></footer>
 </body>
 </html>
