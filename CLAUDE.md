@@ -1,9 +1,13 @@
 # Instrucciones para Claude
 
-## Search Console todos los días (Directiva 5, orden de Carlos 19/11/2026)
+## Search Console lunes y jueves (Directiva 5 v1.02, órdenes de Carlos 19/11 y 28/11/2026)
 
-Antes de cualquier otro trabajo, cada día: leé el informe de hoy en GitLab `carlos-proyectos/search-console`, archivo `bulldogfrances.com/ULTIMO.md` (sin clave), hacé sus "Tareas de hoy", anotá en la memoria qué corregiste y, después de publicar, sumá las URLs cambiadas a `bulldogfrances.com/PEDIDOS.txt` de ese repo. Paso a paso completo: [docs/SEARCH-CONSOLE-DIARIO.md](docs/SEARCH-CONSOLE-DIARIO.md). Desde la nube https://bulldogfrances.com/sc/ da 403: es normal, usá GitLab.
+Antes de cualquier otro trabajo, los lunes y los jueves (si ese día no se trabaja en el sitio, la próxima vez que se trabaje): leé el informe en GitLab `carlos-proyectos/search-console`, archivo `bulldogfrances.com/ULTIMO.md` (sin clave), hacé sus "Tareas de hoy", anotá en la memoria qué corregiste y, después de publicar, sumá las URLs cambiadas a `bulldogfrances.com/PEDIDOS.txt` de ese repo. Paso a paso completo: [docs/SEARCH-CONSOLE-DIARIO.md](docs/SEARCH-CONSOLE-DIARIO.md). Desde la nube https://bulldogfrances.com/sc/ da 403: es normal, usá GitLab.
 
+
+## Imágenes: Directiva 15 (estándar único, 27/11/2026)
+
+Todo lo de imágenes (medidas, pesos, nombres, carpeta `/img/<slug>/`, íconos, logo, etiquetas para compartir, sitemap de imágenes y registro `data/imagenes.csv`) sigue la Directiva 15 de README_FIRST y manda sobre las 2, 3, 6 y 12. Cómo la cumple este sitio y qué queda pendiente: [docs/IMAGENES-D15.md](docs/IMAGENES-D15.md).
 
 ## Clave privada de ANUNCIANTES (D-43, 20/11/2026)
 
