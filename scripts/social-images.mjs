@@ -19,7 +19,10 @@ import { SITE } from '../src/data/site.js';
 
 const W = 1200, H = 630;
 const MAX_BYTES = 300 * 1024; // WhatsApp drops larger preview images
-const OUT_DIR = 'images/share';
+const OLD_DIR = 'images/share'; // names used until 2026-11-29; now 301 to the D15 names
+// Directive 15 (A1, A5): /img/<page-slug>/<page-slug>-og-1200x630.jpg; pages without an
+// image of their own use the cover's share image in /img/sitio/.
+const GENERAL_NAME = { '/og-default.jpg': 'portada', '/images/social/og-default-en.jpg': 'portada-en', '/images/social/og-default-es.jpg': 'portada-es' };
 const GENERAL = ['/og-default.jpg', '/images/social/og-default-en.jpg', '/images/social/og-default-es.jpg'];
 const OWN_ORIGINS = [SITE, 'https://bulldogfrances.com', 'https://www.bulldogfrances.com'];
 
@@ -41,6 +44,30 @@ const meta = (html, key) => {
   const m = html.match(new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)"\\s*/?>`));
   return m ? unattr(m[1]) : null;
 };
+
+// Slug of a page = last segment of its URL (D15 A5); if another page already owns that
+// folder (e.g. /en/health/ and /es/health/), the language is appended.
+export function pageSlug(page, folders) {
+  const parts = page.replace(/index\.html$/, '').replace(/\.html$/, '').split('/').filter(Boolean);
+  let slug = (parts[parts.length - 1] || 'portada').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9-]+/g, '-');
+  if (parts.length === 1 && /^(en|es)$/.test(parts[0])) slug = 'portada-' + parts[0];
+  let key = slug;
+  if (folders.has(key) && folders.get(key) !== page) key = `${slug}-${parts[0]}`;
+  let n = 2;
+  while (folders.has(key) && folders.get(key) !== page) key = `${slug}-${parts[0]}-${n++}`;
+  folders.set(key, page);
+  return key;
+}
+
+export async function writeRedirects(dist, map) {
+  if (!map.size) return;
+  const file = join(dist, '_redirects');
+  let cur = '';
+  try { cur = await readFile(file, 'utf8'); } catch {}
+  const have = new Set(cur.split('\n').map(l => l.trim().split(/\s+/)[0]));
+  const add = [...map].filter(([from]) => !have.has(from)).map(([from, to]) => `${from} ${to} 301`);
+  if (add.length) await writeFile(file, cur.replace(/\n*$/, '\n') + '# Directive 15: old image URLs -> /img/ (generated at build)\n' + add.join('\n') + '\n');
+}
 
 async function makeJpeg(src, dest) {
   // Wide images (heroes, 16:9 infographics) lose only a thin top/bottom strip, so they
@@ -69,8 +96,9 @@ export default function socialImages() {
     hooks: {
       'astro:build:done': async ({ dir, logger }) => {
         const dist = fileURLToPath(dir);
-        await mkdir(join(dist, OUT_DIR), { recursive: true });
-        const made = new Map();
+        const made = new Map();     // new share path -> url
+        const folders = new Map();  // /img/<slug>/ -> page that owns it
+        const redirects = new Map(); // old /images/share/ path -> new path
         const errors = [];
         let own = 0, general = 0;
         for (const file of await htmlFiles(dist)) {
@@ -88,14 +116,20 @@ export default function socialImages() {
           }
           const srcFile = join(dist, decodeURIComponent(srcPath));
           try { await stat(srcFile); } catch { errors.push(`${page}: og:image file missing: ${srcPath}`); continue; }
-          let shareUrl = made.get(srcPath);
+          const rel = isGeneral ? `img/sitio/${GENERAL_NAME[srcPath]}-og-1200x630.jpg` : (() => {
+            const slug = pageSlug(page, folders);
+            return `img/${slug}/${slug}-og-1200x630.jpg`;
+          })();
+          let shareUrl = made.get(rel);
           if (!shareUrl) {
-            const name = srcPath.replace(/^\//, '').replace(/\.[a-z0-9]+$/i, '').replace(/[^a-zA-Z0-9-]+/g, '-') + '.jpg';
-            const bytes = await makeJpeg(srcFile, join(dist, OUT_DIR, name));
-            if (bytes > MAX_BYTES) logger.warn(`${name} is ${Math.round(bytes / 1024)} KB (> 300 KB)`);
-            shareUrl = `${SITE}/${OUT_DIR}/${name}`;
-            made.set(srcPath, shareUrl);
+            await mkdir(join(dist, rel, '..'), { recursive: true });
+            const bytes = await makeJpeg(srcFile, join(dist, rel));
+            if (bytes > MAX_BYTES) logger.warn(`${rel} is ${Math.round(bytes / 1024)} KB (> 300 KB)`);
+            shareUrl = `${SITE}/${rel}`;
+            made.set(rel, shareUrl);
           }
+          const oldName = srcPath.replace(/^\//, '').replace(/\.[a-z0-9]+$/i, '').replace(/[^a-zA-Z0-9-]+/g, '-') + '.jpg';
+          if (!redirects.has(`/${OLD_DIR}/${oldName}`)) redirects.set(`/${OLD_DIR}/${oldName}`, '/' + rel);
           isGeneral ? general++ : own++;
           const alt = meta(html, 'og:image:alt') || meta(html, 'og:title') || 'BulldogFrances.com';
           // Drop the old image tags and write one consistent block after og:url.
@@ -114,6 +148,8 @@ export default function socialImages() {
           if (!/name="twitter:card" content="summary_large_image"/.test(html)) errors.push(`${page}: twitter:card is not summary_large_image`);
           await writeFile(file, html);
         }
+        // Old share-image URLs (already cached by Facebook/WhatsApp) answer 301 to the new ones.
+        await writeRedirects(dist, redirects);
         if (errors.length) {
           throw new Error(`Share image check failed (${errors.length}):\n  ` + errors.join('\n  '));
         }

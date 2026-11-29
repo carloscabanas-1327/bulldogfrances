@@ -10,10 +10,15 @@
 import { readFile, writeFile, readdir, stat, mkdir } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import sharp from 'sharp';
+import { writeRedirects } from './social-images.mjs';
 
 const SITE = 'https://bulldogfrances.com';
-const OUT = 'images/share';
-const CROPS = { '16x9': [1200, 675], '4x3': [1200, 900], '1x1': [1200, 1200] };
+// Directive 15 (A1, A5): structured-data crops 1600x900, 1200x900, 1200x1200, WebP <=150 KB,
+// in the page's own folder /img/<slug>/<slug>-16x9|4x3|1x1.webp (folder taken from og:image).
+const CROPS = { '16x9': [1600, 900], '4x3': [1200, 900], '1x1': [1200, 1200] };
+const MAX_CROP = 150 * 1024;
+const OLD_OUT = 'images/share';
+const redirects = new Map();
 const dist = join(process.cwd(), process.argv[2] || 'dist');
 
 async function* htmlFiles(dir) {
@@ -29,28 +34,41 @@ const isArticle = n => /^(Article|BlogPosting|NewsArticle)$/.test([].concat(n['@
 const isWebPage = n => /^(WebPage|CollectionPage|AboutPage|ContactPage|SearchResultsPage|FAQPage)$/.test([].concat(n['@type'])[0] || '');
 
 const made = new Map();
-async function crops(src) {
-  if (made.has(src)) return made.get(src);
+async function crops(src, folder) {
+  const key = src + ' ' + folder;
+  if (made.has(key)) return made.get(key);
   if (!src.startsWith(SITE + '/')) throw new Error(`image not on ${SITE}: ${src}`);
   const path = decodeURIComponent(src.slice(SITE.length).split(/[?#]/)[0]);
   const file = join(dist, path);
   await stat(file);
-  const base = path.replace(/^\//, '').replace(/\.[a-z0-9]+$/i, '').replace(/[^a-zA-Z0-9-]+/g, '-');
+  const { width: sw, height: sh } = await sharp(file).metadata();
+  const oldBase = path.replace(/^\//, '').replace(/\.[a-z0-9]+$/i, '').replace(/[^a-zA-Z0-9-]+/g, '-');
   const urls = [];
   for (const [tag, [w, h]] of Object.entries(CROPS)) {
-    const name = `${base}-${tag}.jpg`;
-    await sharp(file).resize(w, h, { fit: 'cover', position: sharp.strategy.attention })
-      .jpeg({ quality: 80, mozjpeg: true, progressive: true }).toFile(join(dist, OUT, name));
-    urls.push(`${SITE}/${OUT}/${name}`);
+    // never enlarge (D15 A1): a smaller original gives a smaller crop with the same ratio
+    const k = Math.min(1, sw / w, sh / h);
+    const [cw, ch] = [Math.round(w * k), Math.round(h * k)];
+    const rel = `img/${folder}/${folder}-${tag}.webp`;
+    const img = sharp(file).resize(cw, ch, { fit: 'cover', position: sharp.strategy.attention });
+    let buf;
+    for (const quality of [82, 76, 70, 64, 58]) {
+      buf = await img.clone().webp({ quality, effort: 5 }).toBuffer();
+      if (buf.length <= MAX_CROP) break;
+    }
+    await mkdir(join(dist, 'img', folder), { recursive: true });
+    await writeFile(join(dist, rel), buf);
+    if (!redirects.has(`/${OLD_OUT}/${oldBase}-${tag}.jpg`)) redirects.set(`/${OLD_OUT}/${oldBase}-${tag}.jpg`, '/' + rel);
+    urls.push({ '@type': 'ImageObject', url: `${SITE}/${rel}`, width: cw, height: ch, encodingFormat: 'image/webp' });
   }
-  made.set(src, urls);
+  made.set(key, urls);
   return urls;
 }
 
 const errors = [];
 let pages = 0, articles = 0, heroes = 0;
 const lastmod = new Map(); // canonical URL -> dateModified (sitemap lastmod = dateModified, D6 point 11)
-await mkdir(join(dist, OUT), { recursive: true });
+const sitemapImages = new Map(); // canonical URL -> main image (D15 A7)
+const GENERAL_SHARE = /\/img\/sitio\//;
 for await (const file of htmlFiles(dist)) {
   const page = '/' + relative(dist, file).split(sep).join('/');
   let html = await readFile(file, 'utf8');
@@ -62,6 +80,10 @@ for await (const file of htmlFiles(dist)) {
   // 1. image_src next to og:image
   html = html.replace(/<link rel="image_src"[^>]*>/g, '');
   html = html.replace(/(<meta property="og:image" content="[^"]*">)/, `$1<link rel="image_src" href="${attr(og)}">`);
+
+  const canonical = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
+  const folder = (og.match(/\/img\/([^/]+)\/[^/]+-og-1200x630\.jpg$/) || [])[1];
+  if (canonical && !GENERAL_SHARE.test(og)) sitemapImages.set(canonical, og);
 
   // 2. JSON-LD images
   const scripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
@@ -76,7 +98,9 @@ for await (const file of htmlFiles(dist)) {
         const main = [].concat(n.image || [])[0];
         const src = typeof main === 'string' ? main : main?.url;
         if (!src) { errors.push(`${page}: Article without image`); continue; }
-        try { n.image = await crops(src); articles++; } catch (e) { errors.push(`${page}: ${e.message}`); }
+        if (!folder) { errors.push(`${page}: og:image is not in /img/<slug>/ (run scripts/social-images.mjs first)`); continue; }
+        if (canonical) sitemapImages.set(canonical, src); // the visible main image
+        try { n.image = await crops(src, folder); articles++; } catch (e) { errors.push(`${page}: ${e.message}`); }
       }
     }
     const json = JSON.stringify(data).replace(/</g, '\\u003c');
@@ -110,8 +134,16 @@ try {
   let xml = await readFile(sm, 'utf8');
   let n = 0;
   xml = xml.replace(/<url><loc>([^<]+)<\/loc>/g, (m, loc) => { const d = lastmod.get(loc); if (!d) return m; n++; return `${m}<lastmod>${d}</lastmod>`; });
+  // D15 A7: image sitemap, only image:image + image:loc
+  if (!xml.includes('xmlns:image=')) xml = xml.replace('<urlset ', '<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" ');
+  let ni = 0;
+  xml = xml.replace(/<url><loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g, (m, loc, rest) => {
+    const img = sitemapImages.get(loc); if (!img) return m; ni++;
+    return `<url><loc>${loc}</loc>${rest}<image:image><image:loc>${attr(img)}</image:loc></image:image></url>`;
+  });
   await writeFile(sm, xml);
-  console.log(`[directiva6] sitemap: lastmod on ${n} article URLs`);
+  console.log(`[directiva6] sitemap: lastmod on ${n} article URLs, image on ${ni} URLs`);
 } catch (e) { errors.push('sitemap.xml: ' + e.message); }
+await writeRedirects(dist, redirects);
 if (errors.length) { console.error(`[directiva6] failed (${errors.length}):\n  ` + errors.join('\n  ')); process.exit(1); }
 console.log(`[directiva6] OK: ${pages} pages, ${articles} articles with 16:9/4:3/1:1 images (${made.size} images, ${made.size * 3} crops), ${heroes} main images with fetchpriority=high`);

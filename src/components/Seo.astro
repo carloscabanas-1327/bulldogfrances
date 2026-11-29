@@ -27,6 +27,13 @@ const imageUrl = image.startsWith('http') ? image : SITE + image;
 const graph = jsonld ? (jsonld['@graph'] ? [...jsonld['@graph']] : [Object.fromEntries(Object.entries(jsonld).filter(([k]) => k !== '@context'))]) : [];
 for (const n of graph) if (n['@type'] === 'WebSite' && !n.alternateName) n.alternateName = 'bulldogfrances.com';
 if (path === '/' && !graph.some(n => n['@type'] === 'WebSite')) graph.push({ '@type': 'WebSite', '@id': SITE + '/#website', name: 'BulldogFrances.com', alternateName: 'bulldogfrances.com', url: SITE + '/' });
+// Directive 15, A4 + Directive 3, F4: one Organization (same @id on every page) with
+// its logo /img/sitio/logo.png; author/publisher point to it by @id.
+const ORG_ID = SITE + '/#organization';
+const isSiteOrg = o => o && !Array.isArray(o) && o['@type'] === 'Organization' && o.name === 'BulldogFrances.com';
+for (const n of graph) for (const k of ['author', 'publisher']) if (isSiteOrg(n[k])) n[k] = { '@id': ORG_ID };
+for (const n of graph) if (n['@type'] === 'WebSite' && !n.publisher) n.publisher = { '@id': ORG_ID };
+if (!graph.some(n => n['@id'] === ORG_ID)) graph.push({ '@type': 'Organization', '@id': ORG_ID, name: 'BulldogFrances.com', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/img/sitio/logo.png', width: 512, height: 512 } });
 const isWebPage = n => /^(WebPage|CollectionPage|AboutPage|ContactPage|SearchResultsPage|FAQPage)$/.test([].concat(n['@type'])[0] || '');
 const pageNode = graph.find(n => isWebPage(n) && (!n['@id'] || n['@id'] === canonical || n['@id'] === canonical + '#webpage'));
 if (pageNode) pageNode.primaryImageOfPage ||= { '@type': 'ImageObject', url: imageUrl };
@@ -40,8 +47,9 @@ const safeJson = JSON.stringify({ '@context': 'https://schema.org', '@graph': gr
 {description && <meta name="description" content={description} />}
 {alts.map(alt => <link rel="alternate" hreflang={alt.code} href={SITE + alt.url} />)}
 {alts.length === 2 && xDefault && <link rel="alternate" hreflang="x-default" href={SITE + xDefault} />}
-<link rel="icon" href="/favicon.ico" sizes="16x16" />
-<link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta property="fb:app_id" content="3523662211152554" />
 <meta property="og:site_name" content="BulldogFrances.com" />

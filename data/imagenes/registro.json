@@ -71,7 +71,9 @@
    ],
    "review_status": "aprobada por Carlos (solo propias + IA)",
    "created_at": "2026-11-03",
-   "upscale": "Real-ESRGAN x4plus (2026-11-21): el original no supera los 1147 px; la foto es la misma, agrandada a 1600 px de ancho"
+   "upscale": "Real-ESRGAN x4plus (2026-11-21): el original no supera los 1147 px; la foto es la misma, agrandada a 1600 px de ancho",
+   "peso_d15": "2026-11-29: misma foto y medida, WebP recomprimido a calidad 80 para quedar en 200 KB o menos (Directiva 15, A1)",
+   "web_bytes": 195284
   },
   {
    "image_id": "pied-puppy-sweater",
@@ -157,7 +159,9 @@
    ],
    "review_status": "aprobada por Carlos (solo propias + IA)",
    "created_at": "2026-11-03",
-   "upscale": "Real-ESRGAN x4plus (2026-11-21): el original no supera los 1147 px; la imagen (generada con IA) es la misma, agrandada a 1600 px de ancho"
+   "upscale": "Real-ESRGAN x4plus (2026-11-21): el original no supera los 1147 px; la imagen (generada con IA) es la misma, agrandada a 1600 px de ancho",
+   "peso_d15": "2026-11-29: misma foto y medida, WebP recomprimido a calidad 75 para quedar en 200 KB o menos (Directiva 15, A1)",
+   "web_bytes": 190960
   },
   {
    "image_id": "comic-coche-calor-ai",
@@ -173,7 +177,9 @@
     "editorial/es/guias/bulldog-frances-calor-golpe-de-calor"
    ],
    "review_status": "aprobada por Carlos (solo propias + IA)",
-   "created_at": "2026-11-03"
+   "created_at": "2026-11-03",
+   "peso_d15": "2026-11-29: misma foto y medida, WebP recomprimido a calidad 72 para quedar en 200 KB o menos (Directiva 15, A1)",
+   "web_bytes": 202712
   },
   {
    "image_id": "pied-blue-puppy-plush",
@@ -245,7 +251,9 @@
    ],
    "review_status": "aprobada por Carlos (\"sube las fotos que haya\", 2026-11-03)",
    "created_at": "2026-11-04",
-   "upscale": "Real-ESRGAN x4plus (2026-11-21): el original no supera los 1147 px; la foto es la misma, agrandada a 1600 px de ancho"
+   "upscale": "Real-ESRGAN x4plus (2026-11-21): el original no supera los 1147 px; la foto es la misma, agrandada a 1600 px de ancho",
+   "peso_d15": "2026-11-29: misma foto y medida, WebP recomprimido a calidad 78 para quedar en 200 KB o menos (Directiva 15, A1)",
+   "web_bytes": 196014
   },
   {
    "image_id": "white-puppy-blue-collar",
@@ -263,7 +271,9 @@
    ],
    "review_status": "aprobada por Carlos (\"sube las fotos que haya\", 2026-11-03)",
    "created_at": "2026-11-04",
-   "upscale": "Real-ESRGAN x4plus (2026-11-21): el original no supera los 1147 px; la foto es la misma, agrandada a 1600 px de ancho"
+   "upscale": "Real-ESRGAN x4plus (2026-11-21): el original no supera los 1147 px; la foto es la misma, agrandada a 1600 px de ancho",
+   "peso_d15": "2026-11-29: misma foto y medida, WebP recomprimido a calidad 78 para quedar en 200 KB o menos (Directiva 15, A1)",
+   "web_bytes": 203678
   },
   {
    "image_id": "black-puppy-lying",
@@ -299,7 +309,9 @@
    ],
    "review_status": "aprobada por Carlos (\"sube las fotos que haya\", 2026-11-03)",
    "created_at": "2026-11-04",
-   "upscale": "Real-ESRGAN x4plus (2026-11-21): el original no supera los 1147 px; la foto es la misma, agrandada a 1600 px de ancho"
+   "upscale": "Real-ESRGAN x4plus (2026-11-21): el original no supera los 1147 px; la foto es la misma, agrandada a 1600 px de ancho",
+   "peso_d15": "2026-11-29: misma foto y medida, WebP recomprimido a calidad 78 para quedar en 200 KB o menos (Directiva 15, A1)",
+   "web_bytes": 195440
   },
   {
    "image_id": "black-puppy-teddy",
@@ -335,7 +347,9 @@
    ],
    "review_status": "aprobada por Carlos (\"sube las fotos que haya\", 2026-11-03)",
    "created_at": "2026-11-04",
-   "upscale": "Real-ESRGAN x4plus (2026-11-21): el original no supera los 1147 px; la foto es la misma, agrandada a 1600 px de ancho"
+   "upscale": "Real-ESRGAN x4plus (2026-11-21): el original no supera los 1147 px; la foto es la misma, agrandada a 1600 px de ancho",
+   "peso_d15": "2026-11-29: misma foto y medida, WebP recomprimido a calidad 75 para quedar en 200 KB o menos (Directiva 15, A1)",
+   "web_bytes": 204560
   },
   {
    "image_id": "merle-puppy-pink-collar",
@@ -353,7 +367,9 @@
    ],
    "review_status": "aprobada por Carlos (\"sube las fotos que haya\", 2026-11-03)",
    "created_at": "2026-11-04",
-   "upscale": "Real-ESRGAN x4plus (2026-11-21): el original no supera los 1147 px; la foto es la misma, agrandada a 1600 px de ancho"
+   "upscale": "Real-ESRGAN x4plus (2026-11-21): el original no supera los 1147 px; la foto es la misma, agrandada a 1600 px de ancho",
+   "peso_d15": "2026-11-29: misma foto y medida, WebP recomprimido a calidad 72 para quedar en 200 KB o menos (Directiva 15, A1)",
+   "web_bytes": 204276
   },
   {
    "image_id": "french-bulldog-lifespan-uk-2024-chart",
@@ -427,13 +443,14 @@
    "height": 941,
    "format": "WebP",
    "quality": 88,
-   "web_bytes": 233884,
+   "web_bytes": 200672,
    "articulos": [
     "editorial/en/guides/french-bulldog-lifespan",
     "editorial/es/guias/esperanza-de-vida-bulldog-frances"
    ],
    "created_at": "2026-11-12",
-   "subject": "mature French Bulldog resting outdoors; illustration does not establish medical age or prognosis"
+   "subject": "mature French Bulldog resting outdoors; illustration does not establish medical age or prognosis",
+   "peso_d15": "2026-11-29: misma foto y medida, WebP recomprimido a calidad 85 para quedar en 200 KB o menos (Directiva 15, A1)"
   },
   {
    "image_id": "french-bulldog-tail-pocket-vet-ai",
@@ -1849,7 +1866,9 @@
     "editorial/en/guides/screwworm-dogs-thanksgiving-travel"
    ],
    "review_status": "Foto real con licencia libre para noticia (regla de Carlos 2026-11-19: noticias con foto real, libre o con crédito; nunca fotos propias ni IA).",
-   "created_at": "2026-11-21"
+   "created_at": "2026-11-21",
+   "peso_d15": "2026-11-29: misma foto y medida, WebP recomprimido a calidad 72 para quedar en 200 KB o menos (Directiva 15, A1)",
+   "web_bytes": 199254
   },
   {
    "image_id": "veterinarian-examining-dog-stethoscope-commons",
