@@ -163,7 +163,6 @@
 /p/* /es/ 301
 /feeds/* /sitemap.xml 301
 /atom.xml /sitemap.xml 301
-/rss.xml /sitemap.xml 301
 /sitemap-pages.xml /sitemap.xml 301
 
 # Directive 15 (29/11/2026): image URLs that existed before, now in /img/<slug>/ (fixed list, do not regenerate)
