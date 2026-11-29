@@ -122,7 +122,7 @@ for await (const file of htmlFiles(dist)) {
   }
 
   const resources = '<div class="footer-resources"><a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></div>';
-  if (!html.includes('class="footer-resources"')) {
+  if (!/<footer\b[^>]*>(?:(?!<\/footer>)[\s\S])*?href="\/rss\.xml"/i.test(html)) {
     if (/<\/footer>/i.test(html)) html = html.replace(/<\/footer>(?![\s\S]*<\/footer>)/i, resources + '</footer>');
     else html = html.replace(/<\/body>/i, '<footer>' + resources + '</footer></body>');
   }
