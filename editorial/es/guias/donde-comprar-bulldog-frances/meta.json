@@ -39,5 +39,8 @@
   "imageAlt": "Ilustración de un cachorro de bulldog francés blanco y negro sentado junto a un portapapeles con una lista y una marca verde",
   "imageWidth": 2400,
   "imageHeight": 1350,
-  "imageType": "image/webp"
+  "imageType": "image/webp",
+  "related": [
+    "bulldog-frances-mini"
+  ]
 }
