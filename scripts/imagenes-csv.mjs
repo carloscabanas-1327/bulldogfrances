@@ -10,7 +10,7 @@ const csv = v => { const s = String(v ?? '').replace(/\s+/g, ' ').trim(); return
 const rows = imagenes.map(x => {
   const rights = x.rights_status || '';
   const tipo = /^dominio p[úu]blico/i.test(rights) ? 'dominio público' : (TIPO[x.source_type] || x.source_type || '');
-  const autor = (rights.match(/Autor(?:a)?:\s*([^.]+)\./) || [])[1]
+  const autor = (rights.match(/Autor(?:a)?:\s*(.+?)\.(?:\s|$)/) || [])[1]
     || (tipo.startsWith('propia') ? 'BulldogFrances.com (propia)' : tipo === 'IA' ? 'BulldogFrances.com (generada con IA)' : '');
   const urlLic = (rights.match(/https?:\/\/creativecommons\.org\/[^\s)]+/) || [])[0]?.replace(/[.,]$/, '') || '';
   const lic = (rights.match(/\b(CC[- ]BY(?:[- ]SA)?[- ]\d\.\d|CC0[^.]*|dominio p[úu]blico)/i) || [])[1]
