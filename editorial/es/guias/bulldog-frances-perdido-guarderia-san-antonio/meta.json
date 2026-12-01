@@ -40,5 +40,10 @@
     }
   ],
   "seoAuditKeywordEvidence": "frase editorial; volumen KP de Google Ads no verificado",
-  "seoAuditNote": "2026-11-30: guía basada en noticia, ficha reparto/bulldog-es/2026-11-30-san-antonio-remy-bulldog-frances-encontrado-guarderia.md; escrita con dos notas de KSAT (Express-News y KENS 5 bloquearon la lectura automática); sin revisión veterinaria profesional. Falta la foto principal (foto real con licencia libre)."
+  "seoAuditNote": "2026-11-30: guía basada en noticia, ficha reparto/bulldog-es/2026-11-30-san-antonio-remy-bulldog-frances-encontrado-guarderia.md; escrita con dos notas de KSAT (Express-News y KENS 5 bloquearon la lectura automática); sin revisión veterinaria profesional.",
+  "image": "/images/hero/missing-dog-poster-park-commons.webp",
+  "imageAlt": "Cartel escrito a mano de perro perdido, con foto, pegado frente a un gran campo de pasto bajo un cielo azul",
+  "imageWidth": 1920,
+  "imageHeight": 1080,
+  "imageType": "image/webp"
 }

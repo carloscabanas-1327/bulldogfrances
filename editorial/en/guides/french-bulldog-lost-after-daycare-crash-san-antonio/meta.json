@@ -40,5 +40,10 @@
     }
   ],
   "seoAuditKeywordEvidence": "editorial phrase; Google Ads KP volume not checked",
-  "seoAuditNote": "2026-11-30: news-based guide from card reparto/bulldog-en/2026-11-30-san-antonio-remy-french-bulldog-found-daycare-crash.md; written from two KSAT reports (Express-News and KENS 5 blocked automated access); not professionally reviewed by a veterinarian. Hero photo pending (real free-licensed photo)."
+  "seoAuditNote": "2026-11-30: news-based guide from card reparto/bulldog-en/2026-11-30-san-antonio-remy-french-bulldog-found-daycare-crash.md; written from two KSAT reports (Express-News and KENS 5 blocked automated access); not professionally reviewed by a veterinarian.",
+  "image": "/images/hero/blue-tan-french-bulldog-harness-commons.webp",
+  "imageAlt": "Gray-and-tan French Bulldog in a blue harness standing on dry grass, with its owner holding the leash behind it",
+  "imageWidth": 1920,
+  "imageHeight": 1080,
+  "imageType": "image/webp"
 }

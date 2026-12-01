@@ -1917,6 +1917,38 @@
    ],
    "review_status": "Foto real con licencia libre para noticia (regla de Carlos 2026-11-19: noticias con foto real, libre o con crédito; nunca fotos propias ni IA).",
    "created_at": "2026-11-21"
+  },
+  {
+   "image_id": "blue-tan-french-bulldog-harness-commons",
+   "web_file": "/images/hero/blue-tan-french-bulldog-harness-commons.webp",
+   "master_file": "https://commons.wikimedia.org/wiki/File:French_Bulldog_Philippines_01.jpg (5184x3888; miniatura oficial de 1920 px descargada con el navegador de la app en la PC de Carlos el 2026-12-01; recortada a 16:9 y convertida a WebP calidad 58; 264 KB, excepción D15 de peso: el pasto no baja de 200 KB sin pérdida visible)",
+   "source_type": "libre_con_credito",
+   "rights_status": "CC BY-SA 4.0. Autor: FBenjr123. Fuente: Wikimedia Commons (https://commons.wikimedia.org/wiki/File:French_Bulldog_Philippines_01.jpg). Crédito y licencia visibles en el pie de foto; recorte indicado.",
+   "alt_en": "Gray-and-tan French Bulldog in a blue harness standing on dry grass, with its owner holding the leash behind it",
+   "alt_es": "Bulldog francés gris y fuego con arnés azul, parado sobre pasto seco, con su dueño sosteniendo la correa detrás",
+   "width": 1920,
+   "height": 1080,
+   "articulos": [
+    "editorial/en/guides/french-bulldog-lost-after-daycare-crash-san-antonio"
+   ],
+   "review_status": "Foto real con licencia libre para noticia (regla de Carlos 2026-11-19: noticias con foto real, libre o con crédito; nunca fotos propias ni IA).",
+   "created_at": "2026-12-01"
+  },
+  {
+   "image_id": "missing-dog-poster-park-commons",
+   "web_file": "/images/hero/missing-dog-poster-park-commons.webp",
+   "master_file": "https://commons.wikimedia.org/wiki/File:Herringthorpe_Playing_Field_with_%22lost_dog%22_notice_-_geograph.org.uk_-_3604389.jpg (3648x2736; miniatura oficial de 1920 px descargada con el navegador de la app en la PC de Carlos el 2026-12-01; recortada a 16:9 y convertida a WebP calidad 56)",
+   "source_type": "libre_con_credito",
+   "rights_status": "CC BY-SA 2.0. Autor: Neil Theasby (geograph.org.uk). Fuente: Wikimedia Commons. Crédito y licencia visibles en el pie de foto; recorte indicado.",
+   "alt_en": "Handwritten missing dog poster with a photo, taped up in front of a large grass playing field under a blue sky",
+   "alt_es": "Cartel escrito a mano de perro perdido, con foto, pegado frente a un gran campo de pasto bajo un cielo azul",
+   "width": 1920,
+   "height": 1080,
+   "articulos": [
+    "editorial/es/guias/bulldog-frances-perdido-guarderia-san-antonio"
+   ],
+   "review_status": "Foto real con licencia libre para noticia (regla de Carlos 2026-11-19: noticias con foto real, libre o con crédito; nunca fotos propias ni IA).",
+   "created_at": "2026-12-01"
   }
  ]
 }
