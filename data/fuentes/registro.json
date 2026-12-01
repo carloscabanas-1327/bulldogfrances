@@ -1,8 +1,8 @@
 {
  "descripcion": "Registro documental interno de fuentes de BulldogFrances.com, según la Orden Maestra de fuentes, citas, hipervínculos y trazabilidad documental v1.0 (directivas/), sección 9. Uso interno: no se publica en el sitio.",
  "estilo_de_referencias": "Vancouver (NLM), con nombre completo de la revista y el título de la fuente como texto del enlace. Páginas web: [Internet], editor, fecha, [actualizado; citado AAAA mmm d].",
- "ultima_auditoria": "2026-11-20 — secciones Historia y Dónde comprar (EN+ES): F018, F019, F089, F090, F091, F093, F094 reverificadas y con nuevos usos. · 2026-11-19 — noticia gusano barrenador y viajes de Acción de Gracias (EN): F273–F277 nuevas. · 2026-11-20 — noticia brote de moquillo en el refugio de Oklahoma City (EN): F278–F280 nuevas (F273–F277 reservadas por el PR de la noticia del 2026-11-19). · 2026-11-21 — noticia bulldog francés baleado en Nueva Jersey (EN): F281–F282 nuevas (F273–F280 reservadas por los PR de noticias del 19 y 20/11). · 2026-11-21 — noticia hidrogel de miel y pioderma (ES): F283–F286 nuevas, F157 reutilizada (F273–F282 reservadas por los PR de noticias del 19 al 21/11).",
- "total_fuentes": 286,
+ "ultima_auditoria": "2026-11-20 — secciones Historia y Dónde comprar (EN+ES): F018, F019, F089, F090, F091, F093, F094 reverificadas y con nuevos usos. · 2026-11-19 — noticia gusano barrenador y viajes de Acción de Gracias (EN): F273–F277 nuevas. · 2026-11-20 — noticia brote de moquillo en el refugio de Oklahoma City (EN): F278–F280 nuevas (F273–F277 reservadas por el PR de la noticia del 2026-11-19). · 2026-11-21 — noticia bulldog francés baleado en Nueva Jersey (EN): F281–F282 nuevas (F273–F280 reservadas por los PR de noticias del 19 y 20/11). · 2026-11-21 — noticia hidrogel de miel y pioderma (ES): F283–F286 nuevas, F157 reutilizada (F273–F282 reservadas por los PR de noticias del 19 al 21/11). · 2026-12-01 — noticia Wichita, prohibición de venta de cachorros en tiendas (EN): F295–F297 nuevas (F293–F294 reservadas por PR #79).",
+ "total_fuentes": 289,
  "fuentes": [
   {
    "id": "F001",
@@ -18710,6 +18710,145 @@
     "supported": 8
    },
    "observaciones_editoriales": "Leídos resumen y metadatos; cuerpo truncado."
+  },
+  {
+   "autores": "Sanders E",
+   "revista": null,
+   "fecha_actualizacion": null,
+   "copyright": null,
+   "volumen": null,
+   "numero": null,
+   "paginas": null,
+   "doi": null,
+   "pmid": null,
+   "urls_anteriores": [],
+   "idioma_original": "en",
+   "acceso": "abierto",
+   "seccion_relevante": "Texto completo",
+   "copia_archivada": null,
+   "ids_auditoria_2026_11_03": [],
+   "estado_enlace": "ok",
+   "fecha_verificacion": "2026-12-01",
+   "tipo_fuente": "noticia",
+   "es_fuente_primaria": false,
+   "contenido_dinamico": false,
+   "id": "F295",
+   "autor_u_organismo": "Sanders E",
+   "organizacion": "KAKE (Wichita)",
+   "sitio": "KAKE",
+   "titulo_exacto": "Wichita pet stores could face ban on puppy and kitten sales",
+   "fecha_publicacion": "2026-11-29",
+   "url_canonica": "https://www.kake.com/news/wichita-pet-stores-could-face-ban-on-puppy-and-kitten-sales/article_ff8cffac-6d3b-436d-b271-f5a08d40794d.html",
+   "verificado_via": "https://www.kake.com/news/wichita-pet-stores-could-face-ban-on-puppy-and-kitten-sales/article_ff8cffac-6d3b-436d-b271-f5a08d40794d.html",
+   "usos": [
+    {
+     "articulo": "editorial/en/guides/wichita-pet-store-puppy-sales-ban/ARTICLE.html",
+     "numero_referencia": 1,
+     "afirmaciones": [
+      "Humane Pet Shop Ordinance would bar sale of puppies and kittens",
+      "stores keep supplies/services and adoption events",
+      "no confirmed council vote date; hope early next year",
+      "Dec 2024 advisory board 4-3 vote; Nov meeting no vote",
+      "Greteman ~1 year; puppy mills; Humane World inspection reports",
+      "Petland 2024 licensed/registered breeders; Puppy Dreams declined, Petland no response",
+      "council members did not respond"
+     ]
+    }
+   ],
+   "resultado_verificacion_afirmaciones": {
+    "supported": 7
+   },
+   "observaciones_editoriales": "Leída con WebFetch 2026-12-01. Su resumen dice 'early in 2025' por error; el cuerpo dice 'early next year'. Cifra '9 estados y 520 ciudades' no usada (choca con IJR)."
+  },
+  {
+   "autores": "FOX Kansas News",
+   "revista": null,
+   "fecha_actualizacion": null,
+   "copyright": null,
+   "volumen": null,
+   "numero": null,
+   "paginas": null,
+   "doi": null,
+   "pmid": null,
+   "urls_anteriores": [],
+   "idioma_original": "en",
+   "acceso": "abierto",
+   "seccion_relevante": "Texto completo",
+   "copia_archivada": null,
+   "ids_auditoria_2026_11_03": [],
+   "estado_enlace": "ok",
+   "fecha_verificacion": "2026-12-01",
+   "tipo_fuente": "noticia",
+   "es_fuente_primaria": false,
+   "contenido_dinamico": false,
+   "id": "F296",
+   "autor_u_organismo": "FOX Kansas News",
+   "organizacion": "FOX Kansas (KSAS)",
+   "sitio": "FOX Kansas",
+   "titulo_exacto": "Wichita ban on pet store puppy and kitten sales could reach council early next year",
+   "fecha_publicacion": "2026-11-30",
+   "url_canonica": "https://foxkansas.com/news/local/wichita-ban-on-pet-store-puppy-and-kitten-sales-could-reach-council-early-next-year",
+   "verificado_via": "https://foxkansas.com/news/local/wichita-ban-on-pet-store-puppy-and-kitten-sales-could-reach-council-early-next-year",
+   "usos": [
+    {
+     "articulo": "editorial/en/guides/wichita-pet-store-puppy-sales-ban/ARTICLE.html",
+     "numero_referencia": 2,
+     "afirmaciones": [
+      "ordinance to stop pet store puppy/kitten sales",
+      "council early next year",
+      "Petland and Puppy Dreams affected",
+      "Greteman ~1 year; puppy mills"
+     ]
+    }
+   ],
+   "resultado_verificacion_afirmaciones": {
+    "supported": 4
+   },
+   "observaciones_editoriales": "Leída completa con WebFetch 2026-12-01."
+  },
+  {
+   "autores": "Independent Journal Review",
+   "revista": null,
+   "fecha_actualizacion": null,
+   "copyright": null,
+   "volumen": null,
+   "numero": null,
+   "paginas": null,
+   "doi": null,
+   "pmid": null,
+   "urls_anteriores": [],
+   "idioma_original": "en",
+   "acceso": "abierto",
+   "seccion_relevante": "Texto completo",
+   "copia_archivada": null,
+   "ids_auditoria_2026_11_03": [],
+   "estado_enlace": "ok",
+   "fecha_verificacion": "2026-12-01",
+   "tipo_fuente": "noticia",
+   "es_fuente_primaria": false,
+   "contenido_dinamico": false,
+   "id": "F297",
+   "autor_u_organismo": "Independent Journal Review",
+   "organizacion": "IJR",
+   "sitio": "IJR",
+   "titulo_exacto": "Wichita, Norman Consider Pet Store Dog, Cat Bans",
+   "fecha_publicacion": "2026-11-28",
+   "url_canonica": "https://ijr.com/discover/wichita-norman-consider-pet-store-dog-cat-bans-acbca9e0",
+   "verificado_via": "https://ijr.com/discover/wichita-norman-consider-pet-store-dog-cat-bans-acbca9e0",
+   "usos": [
+    {
+     "articulo": "editorial/en/guides/wichita-pet-store-puppy-sales-ban/ARTICLE.html",
+     "numero_referencia": 3,
+     "afirmaciones": [
+      "Norman first reading approved; second reading pending; breeders' direct sales unaffected",
+      "similar restrictions elsewhere (count not used)"
+     ]
+    }
+   ],
+   "resultado_verificacion_afirmaciones": {
+    "supported": 2
+   },
+   "observaciones_editoriales": "Resumen de varios medios, sin firma. Leído completo 2026-12-01."
   }
  ]
 }
