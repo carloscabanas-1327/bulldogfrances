@@ -1,8 +1,8 @@
 {
  "descripcion": "Registro documental interno de fuentes de BulldogFrances.com, según la Orden Maestra de fuentes, citas, hipervínculos y trazabilidad documental v1.0 (directivas/), sección 9. Uso interno: no se publica en el sitio.",
  "estilo_de_referencias": "Vancouver (NLM), con nombre completo de la revista y el título de la fuente como texto del enlace. Páginas web: [Internet], editor, fecha, [actualizado; citado AAAA mmm d].",
- "ultima_auditoria": "2026-11-20 — secciones Historia y Dónde comprar (EN+ES): F018, F019, F089, F090, F091, F093, F094 reverificadas y con nuevos usos. · 2026-11-19 — noticia gusano barrenador y viajes de Acción de Gracias (EN): F273–F277 nuevas. · 2026-11-20 — noticia brote de moquillo en el refugio de Oklahoma City (EN): F278–F280 nuevas (F273–F277 reservadas por el PR de la noticia del 2026-11-19). · 2026-11-21 — noticia bulldog francés baleado en Nueva Jersey (EN): F281–F282 nuevas (F273–F280 reservadas por los PR de noticias del 19 y 20/11). · 2026-11-21 — noticia hidrogel de miel y pioderma (ES): F283–F286 nuevas, F157 reutilizada (F273–F282 reservadas por los PR de noticias del 19 al 21/11). · 2026-12-01 — noticia Wichita, prohibición de venta de cachorros en tiendas (EN): F295–F297 nuevas (F293–F294 reservadas por PR #79).",
- "total_fuentes": 289,
+ "ultima_auditoria": "2026-11-20 — secciones Historia y Dónde comprar (EN+ES): F018, F019, F089, F090, F091, F093, F094 reverificadas y con nuevos usos. · 2026-11-19 — noticia gusano barrenador y viajes de Acción de Gracias (EN): F273–F277 nuevas. · 2026-11-20 — noticia brote de moquillo en el refugio de Oklahoma City (EN): F278–F280 nuevas (F273–F277 reservadas por el PR de la noticia del 2026-11-19). · 2026-11-21 — noticia bulldog francés baleado en Nueva Jersey (EN): F281–F282 nuevas (F273–F280 reservadas por los PR de noticias del 19 y 20/11). · 2026-11-21 — noticia hidrogel de miel y pioderma (ES): F283–F286 nuevas, F157 reutilizada (F273–F282 reservadas por los PR de noticias del 19 al 21/11). · 2026-12-01 — noticia Wichita, prohibición de venta de cachorros en tiendas (EN): F295–F297 nuevas (F293–F294 reservadas por PR #79). · 2026-11-30 — noticia Remy, bulldog francés perdido tras choque en guardería de San Antonio (EN+ES): F293–F294 nuevas (F287–F292 reservadas por PR #71 y #72, cerrados).",
+ "total_fuentes": 291,
  "fuentes": [
   {
    "id": "F001",
@@ -18710,6 +18710,120 @@
     "supported": 8
    },
    "observaciones_editoriales": "Leídos resumen y metadatos; cuerpo truncado."
+  },
+  {
+   "autores": "King H",
+   "revista": null,
+   "fecha_actualizacion": null,
+   "copyright": null,
+   "volumen": null,
+   "numero": null,
+   "paginas": null,
+   "doi": null,
+   "pmid": null,
+   "urls_anteriores": [],
+   "idioma_original": "en",
+   "acceso": "abierto",
+   "seccion_relevante": "Texto completo",
+   "copia_archivada": null,
+   "ids_auditoria_2026_11_03": [],
+   "estado_enlace": "ok",
+   "fecha_verificacion": "2026-11-30",
+   "tipo_fuente": "noticia",
+   "es_fuente_primaria": false,
+   "contenido_dinamico": false,
+   "id": "F293",
+   "autor_u_organismo": "King H",
+   "organizacion": "KSAT 12 (San Antonio)",
+   "sitio": "KSAT",
+   "titulo_exacto": "WATCH: Truck crashes into San Antonio dog daycare on Thanksgiving; one dog still missing",
+   "fecha_publicacion": "2026-11-27",
+   "url_canonica": "https://www.ksat.com/news/local/2026/11/27/watch-truck-crashes-into-san-antonio-dog-daycare-on-thanksgiving-one-dog-still-missing/",
+   "verificado_via": "https://www.ksat.com/news/local/2026/11/27/watch-truck-crashes-into-san-antonio-dog-daycare-on-thanksgiving-one-dog-still-missing/",
+   "usos": [
+    {
+     "articulo": "editorial/en/guides/french-bulldog-lost-after-daycare-crash-san-antonio/ARTICLE.html",
+     "numero_referencia": 1,
+     "afirmaciones": [
+      "Remy, 3-year-old neutered gray-and-tan French Bulldog",
+      "truck hit Kara's K9 Retreat Daycare, 235 Sunset Dr., around 10 p.m. Thanksgiving",
+      "security camera recorded it; driver left in ambulance",
+      "SAPD had not responded on driver/charges",
+      "last known location Sunset Rd and Broadway 78209; 24-hour phone"
+     ]
+    },
+    {
+     "articulo": "editorial/es/guias/bulldog-frances-perdido-guarderia-san-antonio/ARTICLE.html",
+     "numero_referencia": 1,
+     "afirmaciones": [
+      "Remy, 3-year-old neutered gray-and-tan French Bulldog",
+      "truck hit Kara's K9 Retreat Daycare, 235 Sunset Dr., around 10 p.m. Thanksgiving",
+      "security camera recorded it; driver left in ambulance",
+      "SAPD had not responded on driver/charges",
+      "last known location Sunset Rd and Broadway 78209; 24-hour phone"
+     ]
+    }
+   ],
+   "resultado_verificacion_afirmaciones": {
+    "supported": 10
+   },
+   "observaciones_editoriales": "Leída completa con WebFetch el 2026-11-30 (ficha del editor central)."
+  },
+  {
+   "autores": "Dutcher CR, King H",
+   "revista": null,
+   "fecha_actualizacion": null,
+   "copyright": null,
+   "volumen": null,
+   "numero": null,
+   "paginas": null,
+   "doi": null,
+   "pmid": null,
+   "urls_anteriores": [],
+   "idioma_original": "en",
+   "acceso": "abierto",
+   "seccion_relevante": "Texto completo",
+   "copia_archivada": null,
+   "ids_auditoria_2026_11_03": [],
+   "estado_enlace": "ok",
+   "fecha_verificacion": "2026-11-30",
+   "tipo_fuente": "noticia",
+   "es_fuente_primaria": false,
+   "contenido_dinamico": false,
+   "id": "F294",
+   "autor_u_organismo": "Dutcher CR, King H",
+   "organizacion": "KSAT 12 (San Antonio)",
+   "sitio": "KSAT",
+   "titulo_exacto": "Missing French bulldog found safe after North Side dog daycare crash on Thanksgiving",
+   "fecha_publicacion": "2026-11-29",
+   "url_canonica": "https://www.ksat.com/news/local/2026/11/29/missing-french-bulldog-found-safe-after-north-side-dog-daycare-crash-on-thanksgiving/",
+   "verificado_via": "https://www.ksat.com/news/local/2026/11/29/missing-french-bulldog-found-safe-after-north-side-dog-daycare-crash-on-thanksgiving/",
+   "usos": [
+    {
+     "articulo": "editorial/en/guides/french-bulldog-lost-after-daycare-crash-san-antonio/ARTICLE.html",
+     "numero_referencia": 2,
+     "afirmaciones": [
+      "staff and others searched, shared posts, called in sightings",
+      "Amazon driver Ana called and video-called the daycare",
+      "Remy safe and back with owners (announced Nov 29)",
+      "Smith said he may be frightened and hiding"
+     ]
+    },
+    {
+     "articulo": "editorial/es/guias/bulldog-frances-perdido-guarderia-san-antonio/ARTICLE.html",
+     "numero_referencia": 2,
+     "afirmaciones": [
+      "staff and others searched, shared posts, called in sightings",
+      "Amazon driver Ana called and video-called the daycare",
+      "Remy safe and back with owners (announced Nov 29)",
+      "Smith said he may be frightened and hiding"
+     ]
+    }
+   ],
+   "resultado_verificacion_afirmaciones": {
+    "supported": 8
+   },
+   "observaciones_editoriales": "Leída completa con WebFetch el 2026-11-30 (ficha del editor central)."
   },
   {
    "autores": "Sanders E",
